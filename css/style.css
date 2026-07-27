@@ -1,0 +1,952 @@
+/* ==========================
+   RESET
+========================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Consolas,monospace;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+
+    background:#000;
+    color:#00ff66;
+    overflow-x:hidden;
+
+}
+
+/* ==========================
+MATRIX
+========================== */
+
+#matrix{
+
+    position:fixed;
+
+    left:0;
+
+    top:0;
+
+    width:100%;
+
+    height:100%;
+
+    z-index:-2;
+
+}
+
+/* ==========================
+BOOT
+========================== */
+
+#boot{
+
+    width:100%;
+
+    height:100vh;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+}
+
+.terminal{
+
+    width:90%;
+
+    max-width:900px;
+
+    background:rgba(0,0,0,.85);
+
+    border:2px solid #00ff66;
+
+    border-radius:15px;
+
+    padding:40px;
+
+    box-shadow:0 0 40px #00ff66;
+
+}
+
+.logo{
+
+    text-align:center;
+
+    color:#00ff66;
+
+    font-size:50px;
+
+    text-shadow:
+    0 0 10px #00ff66,
+    0 0 25px #00ff66,
+    0 0 60px #00ff66;
+
+    margin-bottom:30px;
+
+}
+
+#bootText{
+
+    line-height:2;
+
+    font-size:20px;
+
+}
+
+/* ==========================
+BUTTON
+========================== */
+
+button{
+
+    margin-top:35px;
+
+    padding:15px 45px;
+
+    border:none;
+
+    border-radius:8px;
+
+    cursor:pointer;
+
+    background:#00ff66;
+
+    color:#000;
+
+    font-size:20px;
+
+    font-weight:bold;
+
+    transition:.4s;
+
+}
+
+button:hover{
+
+    background:#fff;
+
+    transform:scale(1.05);
+
+    box-shadow:0 0 20px white;
+
+}
+
+/* ==========================
+MAIN
+========================== */
+
+#main{
+
+    display:none;
+
+    width:100%;
+
+    height:100vh;
+
+    justify-content:center;
+
+    align-items:center;
+
+    flex-direction:column;
+
+}
+
+.center{
+
+    text-align:center;
+
+}
+
+#typing{
+
+    font-size:65px;
+
+    color:#00ff66;
+
+    text-shadow:
+    0 0 10px #00ff66,
+    0 0 30px #00ff66,
+    0 0 70px #00ff66;
+
+}
+
+#sub{
+
+    margin-top:20px;
+
+    color:white;
+
+    font-size:24px;
+
+}
+
+/* ==========================
+CAKE
+========================== */
+
+#cakeSection{
+
+    display:none;
+
+    padding:120px 20px;
+
+    text-align:center;
+
+}
+
+.cake{
+
+    font-size:170px;
+
+    animation:float 2s infinite;
+
+}
+
+@keyframes float{
+
+0%{
+
+transform:translateY(0);
+
+}
+
+50%{
+
+transform:translateY(-18px);
+
+}
+
+100%{
+
+transform:translateY(0);
+
+}
+
+}
+
+/* ==========================
+GALLERY
+========================== */
+
+#gallery{
+
+display:none;
+
+padding:100px 20px;
+
+text-align:center;
+
+}
+
+#gallery h2{
+
+margin-bottom:40px;
+
+font-size:40px;
+
+color:white;
+
+}
+
+.slider{
+
+width:360px;
+
+height:480px;
+
+margin:auto;
+
+overflow:hidden;
+
+border-radius:20px;
+
+border:3px solid #00ff66;
+
+box-shadow:0 0 30px #00ff66;
+
+}
+
+.slider img{
+
+width:100%;
+
+height:100%;
+
+object-fit:cover;
+
+transition:.6s;
+
+}
+
+/* ==========================
+LETTER
+========================== */
+
+#letter{
+
+display:none;
+
+padding:100px 30px;
+
+}
+
+#letter h2{
+
+text-align:center;
+
+margin-bottom:40px;
+
+font-size:38px;
+
+color:white;
+
+}
+
+.box{
+
+max-width:900px;
+
+margin:auto;
+
+padding:35px;
+
+border-radius:20px;
+
+border:2px solid #00ff66;
+
+background:#090909;
+
+box-shadow:0 0 30px #00ff66;
+
+line-height:2;
+
+font-size:20px;
+
+color:white;
+
+}
+
+/* ==========================
+HEARTS
+========================== */
+
+#hearts{
+
+position:fixed;
+
+left:0;
+
+top:0;
+
+width:100%;
+
+height:100%;
+
+pointer-events:none;
+
+overflow:hidden;
+
+z-index:999;
+
+}
+
+.heart{
+
+position:absolute;
+
+bottom:-50px;
+
+animation:heartFloat linear forwards;
+
+}
+
+@keyframes heartFloat{
+
+0%{
+
+transform:translateY(0);
+
+opacity:1;
+
+}
+
+100%{
+
+transform:translateY(-110vh);
+
+opacity:0;
+
+}
+
+}
+
+/* ==========================
+SCROLLBAR
+========================== */
+
+::-webkit-scrollbar{
+
+width:8px;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+background:#00ff66;
+
+}
+
+/* ==========================
+RESPONSIVE
+========================== */
+
+@media(max-width:768px){
+
+.logo{
+
+font-size:34px;
+
+}
+
+#typing{
+
+font-size:38px;
+
+}
+
+#sub{
+
+font-size:18px;
+
+}
+
+.slider{
+
+width:90%;
+
+height:400px;
+
+}
+
+.box{
+
+font-size:17px;
+
+}
+
+button{
+
+width:100%;
+
+}
+
+}
+
+/* ===========================
+BALLOONS
+=========================== */
+
+#balloons{
+
+position:fixed;
+
+left:0;
+
+bottom:0;
+
+width:100%;
+
+height:100%;
+
+pointer-events:none;
+
+overflow:hidden;
+
+z-index:998;
+
+}
+
+.balloon{
+
+position:absolute;
+
+bottom:-150px;
+
+font-size:45px;
+
+animation:balloonFly linear forwards;
+
+}
+
+@keyframes balloonFly{
+
+0%{
+
+transform:translateY(0);
+
+}
+
+100%{
+
+transform:translateY(-120vh);
+
+}
+
+}
+
+/* ===========================
+GIFT
+=========================== */
+
+#giftBox{
+
+display:none;
+
+position:fixed;
+
+left:50%;
+
+top:50%;
+
+transform:translate(-50%,-50%);
+
+font-size:130px;
+
+cursor:pointer;
+
+animation:pulse 1.2s infinite;
+
+z-index:9999;
+
+}
+
+@keyframes pulse{
+
+50%{
+
+transform:translate(-50%,-50%) scale(1.1);
+
+}
+
+}
+
+/* ===========================
+FINAL SCREEN
+=========================== */
+
+#finalScreen{
+
+display:none;
+
+position:fixed;
+
+left:0;
+
+top:0;
+
+width:100%;
+
+height:100%;
+
+background:black;
+
+justify-content:center;
+
+align-items:center;
+
+flex-direction:column;
+
+z-index:10000;
+
+text-align:center;
+
+}
+
+#finalScreen h1{
+
+font-size:65px;
+
+color:#00ff66;
+
+text-shadow:0 0 30px #00ff66;
+
+}
+
+#finalScreen h2{
+
+margin-top:30px;
+
+font-size:35px;
+
+color:white;
+
+}
+
+/* ==========================
+FIREWORKS
+========================== */
+
+#fireworks{
+
+position:fixed;
+
+left:0;
+
+top:0;
+
+width:100%;
+
+height:100%;
+
+pointer-events:none;
+
+z-index:9998;
+
+}
+
+/* ==========================
+CONTROLS
+========================== */
+
+#controls{
+
+position:fixed;
+
+top:20px;
+
+right:20px;
+
+display:flex;
+
+gap:10px;
+
+z-index:10005;
+
+}
+
+#controls button{
+
+padding:10px 18px;
+
+font-size:16px;
+
+cursor:pointer;
+
+border:none;
+
+border-radius:8px;
+
+background:#00ff66;
+
+color:black;
+
+font-weight:bold;
+
+}
+
+/* ==========================
+FLASH
+========================== */
+
+#flash{
+
+position:fixed;
+
+left:0;
+
+top:0;
+
+width:100%;
+
+height:100%;
+
+background:white;
+
+opacity:0;
+
+pointer-events:none;
+
+transition:.2s;
+
+z-index:10004;
+
+}
+
+/* ==========================
+LIGHTBOX
+========================== */
+
+#lightbox{
+
+position:fixed;
+
+left:0;
+
+top:0;
+
+width:100%;
+
+height:100%;
+
+background:rgba(0,0,0,.95);
+
+display:none;
+
+justify-content:center;
+
+align-items:center;
+
+z-index:99999;
+
+}
+
+#lightbox img{
+
+max-width:90%;
+
+max-height:90%;
+
+border:4px solid white;
+
+border-radius:15px;
+
+box-shadow:0 0 40px hotpink;
+
+animation:zoomIn .4s ease;
+
+}
+
+#closeLightbox{
+
+position:absolute;
+
+top:20px;
+
+right:35px;
+
+font-size:45px;
+
+color:white;
+
+cursor:pointer;
+
+font-weight:bold;
+
+}
+
+@keyframes zoomIn{
+
+from{
+
+transform:scale(.6);
+
+opacity:0;
+
+}
+
+to{
+
+transform:scale(1);
+
+opacity:1;
+
+}
+
+}
+
+/* ==========================
+CONFETTI
+========================== */
+
+#confetti{
+
+position:fixed;
+
+left:0;
+
+top:0;
+
+width:100%;
+
+height:100%;
+
+pointer-events:none;
+
+z-index:9998;
+
+}
+
+/* ==========================
+PREMIUM GIFT BOX
+========================== */
+
+#giftBox{
+
+display:none;
+
+position:fixed;
+
+left:50%;
+
+top:50%;
+
+transform:translate(-50%,-50%);
+
+font-size:120px;
+
+cursor:pointer;
+
+z-index:99999;
+
+animation:giftBounce 1s infinite;
+
+transition:.4s;
+
+}
+
+#giftBox:hover{
+
+transform:translate(-50%,-50%) scale(1.15) rotate(-5deg);
+
+filter:drop-shadow(0 0 25px gold);
+
+}
+
+@keyframes giftBounce{
+
+0%{
+
+transform:translate(-50%,-50%) translateY(0);
+
+}
+
+50%{
+
+transform:translate(-50%,-50%) translateY(-15px);
+
+}
+
+100%{
+
+transform:translate(-50%,-50%) translateY(0);
+
+}
+
+}
+
+/* ==========================
+PROPOSAL SCREEN
+========================== */
+
+#proposalScreen{
+
+display:none;
+
+position:fixed;
+
+left:0;
+
+top:0;
+
+width:100%;
+
+height:100%;
+
+background:rgba(0,0,0,.95);
+
+justify-content:center;
+
+align-items:center;
+
+z-index:999999;
+
+}
+
+.proposalBox{
+
+text-align:center;
+
+background:#111;
+
+padding:40px;
+
+border-radius:20px;
+
+box-shadow:0 0 30px hotpink;
+
+max-width:500px;
+
+width:90%;
+
+}
+
+.proposalBox h2{
+
+color:white;
+
+margin:20px 0;
+
+}
+
+.proposalBox p{
+
+color:white;
+
+font-size:24px;
+
+margin-bottom:30px;
+
+}
+
+#yesBtn{
+
+background:#ff1493;
+
+color:white;
+
+margin:10px;
+
+}
+
+#timeBtn{
+
+background:#444;
+
+color:white;
+
+margin:10px;
+
+}
+
+/* ==========================
+FOREVER SCREEN
+========================== */
+
+#foreverScreen{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.95);
+    justify-content:center;
+    align-items:center;
+    z-index:100001;
+}
+
+#proposalScreen{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.95);
+    justify-content:center;
+    align-items:center;
+    z-index:100002;
+}
